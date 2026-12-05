@@ -74,7 +74,7 @@ def part2(fname):
                 if y<10000 and y not in options and y not in new_options:
                     new_options.add(y)
                     added = True
-            options = options.union(new_options)
+        options = options.union(new_options)
     return sum(options)
 
 if __name__=="__main__":
