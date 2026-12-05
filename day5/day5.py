@@ -3,7 +3,7 @@ from time import time
 
 def read_input(fname):
     with open(fname) as f:
-        return f.read().split()
+        return f.read().strip().split()
 
 def append(A, n):
     if n==0:
@@ -51,53 +51,28 @@ def parse_command(s, n):
         A = int(s)
         return append(A, n)
 
+def solve(commands, max_depth, cutoff):
+    seen = set()
+    queue = [(0, 0)]
+    for x, depth in queue:
+        seen.add(x)
+        if depth<max_depth:
+            for command in commands:
+                y = parse_command(command, x)
+                if y not in seen and y<cutoff:
+                    seen.add(y)
+                    queue.append((y, depth+1))
+    return sum(seen)
+
 def part1(fname):
     commands = read_input(fname)
-    options = set()
-    for i in range(1, 4):
-        for command_list in product(commands, repeat=i):
-            n = 0
-            for command in command_list:
-                n = parse_command(command, n)
-            options.add(n)
-    return sum(options)
+    return solve(commands, 3, 10**4)
 
 def part2(fname):
     commands = read_input(fname)
-    options = set([0])
-    added = True
-    while added:
-        added = False
-        new_options = set()
-        for x in options:
-            for command in commands:
-                y = parse_command(command, x)
-                if y<10000 and y not in options and y not in new_options:
-                    new_options.add(y)
-                    added = True
-        options = options.union(new_options)
-    return sum(options)
+    return solve(commands, 10**5, 10**4)
 
-def part2_stack(fname):
-    commands = read_input(fname)
-    stack = [0]
-    seen = set(stack)
-    while stack:
-        x = stack.pop()
-        seen.add(x)
-        for command in commands:
-            y = parse_command(command, x)
-            if y<10000 and y not in seen:
-                stack.append(y)
-                seen.add(y)
-    return sum(seen)
 
 if __name__=="__main__":
-    t0 = time()
     print(part1("input.txt"))
-    t1 = time()
     print(part2("input.txt"))
-    t2 = time()
-    print(part2_stack("input.txt"))
-    t3 = time()
-    print(t1-t0, t2-t1, t3-t2)
