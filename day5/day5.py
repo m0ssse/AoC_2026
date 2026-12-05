@@ -1,4 +1,5 @@
 from itertools import product
+from time import time
 
 def read_input(fname):
     with open(fname) as f:
@@ -77,6 +78,26 @@ def part2(fname):
         options = options.union(new_options)
     return sum(options)
 
+def part2_stack(fname):
+    commands = read_input(fname)
+    stack = [0]
+    seen = set(stack)
+    while stack:
+        x = stack.pop()
+        seen.add(x)
+        for command in commands:
+            y = parse_command(command, x)
+            if y<10000 and y not in seen:
+                stack.append(y)
+                seen.add(y)
+    return sum(seen)
+
 if __name__=="__main__":
+    t0 = time()
     print(part1("input.txt"))
+    t1 = time()
     print(part2("input.txt"))
+    t2 = time()
+    print(part2_stack("input.txt"))
+    t3 = time()
+    print(t1-t0, t2-t1, t3-t2)
