@@ -38,24 +38,6 @@ def trace_perimeter(corner, graph, i_start, j_start, di, dj, coordinates, coordi
         else:
             break
     return a
-    lines = read_input(fname)
-    graph = make_graph(lines)
-    corners = find_corners(graph)
-    print(corners)
-    coordinates, n, m = trace_perimeter(corners[0][0], graph)
-    coordinate_to_key = {}
-    for key, (i, j) in coordinates.items():
-        coordinate_to_key[(i, j)] = key
-    for i in range(n):
-        for j in range(1, m):
-            key = coordinate_to_key[(i, j)]
-            for b in graph[key]:
-                if len(graph[b])==4 and b not in coordinates:
-                    coordinates[b] = (i+1, j)
-                    coordinate_to_key[(i+1, j)] = b 
-    targets = [(1, 30, 47), (2, 59, 29), (3, 35, 56)]
-    print(coordinates[1], coordinates[2], coordinates[3])
-    print(coordinates[2026])
 
 def fill_coordinates(graph, coordinates, coordinates_to_key):
     n, m = 0, 0
