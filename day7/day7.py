@@ -1,4 +1,4 @@
-from scipy.optimize import linprog
+import numpy as np
 
 def read_input(fname):
     with open(fname) as f:
@@ -63,7 +63,6 @@ def part2(fname):
                 variable_to_index[target2] = i
                 i+=1
     n = 2*len(variable_to_index)
-    print("X" in variable_to_index)
     A_eq = []
     b_eq = []
     for instruction in instructions:
@@ -106,11 +105,11 @@ def part2(fname):
         b_eq.append(x)
         A_eq.append(new_rowy)
         b_eq.append(y)
-    c = [1]*n
-    x = linprog(c, A_eq=A_eq, b_eq=b_eq)
     ix = variable_to_index["X"]
     x_x, x_y = 2*ix, 2*ix+1
-    return x.x[x_x], x.x[x_y]
+
+    x2 = np.linalg.lstsq(np.array(A_eq), np.array(b_eq))
+    return int(np.round(x2[0][x_x])), int(np.round(x2[0][x_y]))
 
 if __name__=="__main__":
     print(part1("input.txt"))
