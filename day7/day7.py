@@ -4,42 +4,7 @@ def read_input(fname):
     with open(fname) as f:
         return [line.strip() for line in f]
 
-def locate(item, locations, offsets, between):
-    if item in locations:
-        return locations[item]
-    elif item in offsets:
-        offset_from, dx, dy = offsets[item]
-        x, y = locate(offset_from, locations, offsets, between)
-        x+=dx
-        y+=dy
-        locations[item] = (x, y)
-    else:
-        item1, item2 = between[item]
-        (x1, y1), (x2, y2) = locate(item1, locations, offsets, between), locate(item2, locations, offsets, between)
-        locations[item] = ((x1+x2)//2, (y1+y2)//2)
-    return locations[item]
-
-def part1(fname):
-    instructions = read_input(fname)
-    locations = {}
-    offsets = {}
-    between = {}
-    for instruction in instructions:
-        parts = instruction.split()
-        item = parts[0]
-        if "is at" in instruction:
-            x, y = [int(y) for y in parts[-1].split(",")]
-            locations[item] = (x, y)
-        elif "from" in instruction:
-            dx, dy = [int(y) for y in parts[2].split(",")]
-            target = parts[-1]
-            offsets[item] = (target, dx, dy)
-        else:
-            between[item] = (parts[-3], parts[-1])
-
-    return locate("SHOVEL", locations, offsets, between)
-
-def part2(fname):
+def solve(fname):
     instructions = read_input(fname)
     i = 0
     variable_to_index = {}
@@ -107,11 +72,11 @@ def part2(fname):
         b_eq.append(y)
     ix = variable_to_index["X"]
     x_x, x_y = 2*ix, 2*ix+1
-
+    i_shovel = variable_to_index["SHOVEL"]
+    shovel_x, shovel_y = 2*i_shovel, 2*i_shovel+1
     x2 = np.linalg.lstsq(np.array(A_eq), np.array(b_eq))
-    return int(np.round(x2[0][x_x])), int(np.round(x2[0][x_y]))
+    return int(np.round(x2[0][shovel_x])), int(np.round(x2[0][shovel_y])), int(np.round(x2[0][x_x])), int(np.round(x2[0][x_y]))
 
 if __name__=="__main__":
-    print(part1("input.txt"))
-    print(part2("input.txt"))
+    print(solve("input.txt"))
         
